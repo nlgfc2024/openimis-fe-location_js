@@ -577,6 +577,7 @@ export function fetchMicroCatchments(filters) {
     "district{id,uuid,code,name}",
     "traditionalAuthorities{id,location{id,uuid,code,name}}",
     "gvhs{id,location{id,uuid,code,name}}",
+    "catchments{id,uuid,code,name}",
     "validityFrom",
     "validityTo",
     "clientMutationId",
@@ -595,6 +596,7 @@ export function fetchMicroCatchment(uuid) {
     "district{id,uuid,code,name}",
     "traditionalAuthorities{id,location{id,uuid,code,name}}",
     "gvhs{id,location{id,uuid,code,name}}",
+    "catchments{id,uuid,code,name}",
     "validityFrom",
     "validityTo",
     "clientMutationId",
@@ -638,6 +640,7 @@ function formatMicroCatchmentGQL(mc) {
   const districtId = toDbId(mc.district?.id);
   const taIds = (mc.taIds || []).map((id) => toDbId(id)).filter((id) => id !== null);
   const gvhIds = (mc.gvhIds || []).map((id) => toDbId(id)).filter((id) => id !== null);
+  const catchmentIds = (mc.catchmentIds || []).map((id) => toDbId(id)).filter((id) => id !== null);
   return `
     ${mc.uuid !== undefined && mc.uuid !== null ? `uuid: "${mc.uuid}"` : ""}
     ${mc.code ? `code: "${formatGQLString(mc.code)}"` : ""}
@@ -646,6 +649,7 @@ function formatMicroCatchmentGQL(mc) {
     ${districtId !== null ? `districtId: ${districtId}` : ""}
     ${taIds.length > 0 ? `taIds: [${taIds.join(",")}]` : ""}
     ${gvhIds.length > 0 ? `gvhIds: [${gvhIds.join(",")}]` : ""}
+    ${mc.catchmentIds !== undefined ? `catchmentIds: [${catchmentIds.join(",")}]` : ""}
   `;
 }
 

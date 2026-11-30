@@ -144,6 +144,7 @@ class MicroCatchmentSearcher extends Component {
       "microCatchment.district",
       "microCatchment.ta",
       "microCatchment.gvh",
+      "microCatchment.catchments",
     ];
     if (this.hasRight(RIGHT_MICRO_CATCHMENT_EDIT) || this.hasRight(RIGHT_MICRO_CATCHMENT_DELETE)) {
       result.push(null);
@@ -167,6 +168,7 @@ class MicroCatchmentSearcher extends Component {
           .map((gvh) => gvh?.location?.name)
           .filter(Boolean)
           .join(", "),
+      (mc) => (mc.catchments || []).map((catchment) => catchment.name).filter(Boolean).join(", "),
     ];
     if (this.hasRight(RIGHT_MICRO_CATCHMENT_EDIT) || this.hasRight(RIGHT_MICRO_CATCHMENT_DELETE)) {
       result.push((mc) => {
@@ -229,7 +231,7 @@ class MicroCatchmentSearcher extends Component {
   };
 
   sorts = () => {
-    let result = [["code", true], ["name", true], ["district", true], null, null];
+    let result = [["code", true], ["name", true], ["district", true], null, null, null];
     if (this.hasRight(RIGHT_MICRO_CATCHMENT_EDIT) || this.hasRight(RIGHT_MICRO_CATCHMENT_DELETE)) {
       result.push(null);
     }
@@ -468,6 +470,7 @@ class MicroCatchmentSearcher extends Component {
             '15%',
             '20%',
             '18%',
+            '20%',
             '20%',
             undefined,
             ...(this.hasRight(RIGHT_MICRO_CATCHMENT_EDIT) || this.hasRight(RIGHT_MICRO_CATCHMENT_DELETE) ? ['112px'] : []),
