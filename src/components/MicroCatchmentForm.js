@@ -26,6 +26,7 @@ import {
   fetchCreatedMicroCatchment,
   clearMicroCatchment,
 } from "../actions";
+import { RIGHT_CATCHMENT_SEARCH } from "../constants";
 
 const styles = (theme) => ({
   paper: theme.paper.paper,
@@ -44,6 +45,7 @@ export class MicroCatchmentForm extends Component {
       microCatchment: {},
       selectedTAs: [],
       selectedGVHs: [],
+      selectedCatchments: [],
       attemptedSave: false,
       saving: false,
     };
@@ -64,6 +66,7 @@ export class MicroCatchmentForm extends Component {
           microCatchment: { ...mc },
           selectedTAs: (mc.traditionalAuthorities || []).map((ta) => ta.location),
           selectedGVHs: (mc.gvhs || []).map((gvh) => gvh.location),
+          selectedCatchments: mc.catchments || [],
         });
       }
     }
@@ -148,12 +151,17 @@ export class MicroCatchmentForm extends Component {
     }));
   };
 
+  hasCatchmentSearchRight = () =>
+    (this.props.rights || []).includes(RIGHT_CATCHMENT_SEARCH) ||
+    (this.props.rights || []).includes(String(RIGHT_CATCHMENT_SEARCH));
+
   _updateDistrict = (district) => {
-    // Clear TAs and GVHs when district changes
+    // Clear district-scoped selections when the district changes.
     this.setState((state) => ({
       microCatchment: { ...state.microCatchment, district },
       selectedTAs: [],
       selectedGVHs: [],
+      selectedCatchments: [],
     }));
   };
 
@@ -161,12 +169,15 @@ export class MicroCatchmentForm extends Component {
     this.setState({ attemptedSave: true });
     if (!this._canSave()) return;
     this.setState({ saving: true });
-    const { microCatchment, selectedTAs, selectedGVHs } = this.state;
+    const { microCatchment, selectedTAs, selectedGVHs, selectedCatchments } = this.state;
     const payload = {
       ...microCatchment,
       taIds: selectedTAs.map((ta) => ta.id),
       gvhIds: selectedGVHs.map((gvh) => gvh.id),
     };
+    if (this.hasCatchmentSearchRight()) {
+      payload.catchmentIds = selectedCatchments.map((catchment) => catchment.id);
+    }
     const label = formatMessageWithValues(this.props.intl, "location", "microCatchment.mutation.label", {
       code: microCatchment.code || microCatchment.name || "new",
     });
@@ -213,7 +224,7 @@ export class MicroCatchmentForm extends Component {
 
   render() {
     const { classes, intl, readOnly = false } = this.props;
-    const { microCatchment, selectedTAs, selectedGVHs, attemptedSave } = this.state;
+    const { microCatchment, selectedTAs, selectedGVHs, selectedCatchments, attemptedSave } = this.state;
     const district = microCatchment.district || null;
     const isEditing = !!microCatchment.uuid;
     const validationErrors = this._validationErrors();
@@ -292,6 +303,20 @@ export class MicroCatchmentForm extends Component {
                 onChange={(v) => this.setState({ selectedGVHs: v || [] })}
               />
             </Grid>
+            {/* Catchments */}
+            {this.hasCatchmentSearchRight() && (
+              <Grid item xs={12} className={classes.item}>
+                <PublishedComponent
+                  pubRef="location.CatchmentPicker"
+                  label={formatMessage(intl, "location", "microCatchment.catchments")}
+                  multiple
+                  value={selectedCatchments}
+                  district={district}
+                  readOnly={readOnly || !district}
+                  onChange={(v) => this.setState({ selectedCatchments: v || [] })}
+                />
+              </Grid>
+            )}
           </Grid>
 
           {!readOnly && (
@@ -323,6 +348,7 @@ export class MicroCatchmentForm extends Component {
 }
 
 const mapStateToProps = (state) => ({
+  rights: state.core?.user?.i_user?.rights || [],
   submittingMutation: state.loc.submittingMutation,
   mutation: state.loc.mutation,
   fetchingMicroCatchment: state.loc.fetchingMicroCatchment,
