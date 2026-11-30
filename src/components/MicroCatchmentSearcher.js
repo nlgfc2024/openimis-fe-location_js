@@ -467,12 +467,12 @@ class MicroCatchmentSearcher extends Component {
           })}
           headers={this.headers}
           columnWidths={[
-            '15%',
-            '20%',
-            '18%',
-            '20%',
-            '20%',
-            undefined,
+            "12%",
+            "17%",
+            "13%",
+            "16%",
+            "18%",
+            "18%",
             ...(this.hasRight(RIGHT_MICRO_CATCHMENT_EDIT) || this.hasRight(RIGHT_MICRO_CATCHMENT_DELETE) ? ['112px'] : []),
           ]}
           itemFormatters={this.itemFormatters}
