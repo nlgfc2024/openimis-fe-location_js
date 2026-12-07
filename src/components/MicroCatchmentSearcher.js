@@ -268,7 +268,7 @@ class MicroCatchmentSearcher extends Component {
       this.showMessage(
         "microCatchment.alert.actionRequired",
         "microCatchment.download.missingDistrict",
-        "Please select a district before downloading micro catchments.",
+        "Please select a district before downloading Micro-Catchments.",
       );
       return;
     }
@@ -306,7 +306,7 @@ class MicroCatchmentSearcher extends Component {
       this.showMessage(
         "microCatchment.alert.actionRequired",
         "microCatchment.upload.missingDistrict",
-        "Please select a district before uploading micro catchments.",
+        "Please select a district before uploading Micro-Catchments.",
       );
       return;
     }
@@ -319,7 +319,7 @@ class MicroCatchmentSearcher extends Component {
       this.showMessage(
         "microCatchment.alert.actionRequired",
         "microCatchment.downloadTemplate.missingDistrict",
-        "Please select a district before downloading the micro-catchment template.",
+        "Please select a district before downloading the Micro-Catchment template.",
       );
       return;
     }
@@ -360,7 +360,7 @@ class MicroCatchmentSearcher extends Component {
       this.showMessage(
         "microCatchment.alert.actionRequired",
         "microCatchment.upload.missingDistrict",
-        "Please select a district before uploading micro catchments.",
+        "Please select a district before uploading Micro-Catchments.",
       );
       return;
     }
@@ -385,14 +385,14 @@ class MicroCatchmentSearcher extends Component {
       this.showMessage(
         "microCatchment.alert.success",
         "microCatchment.upload.success",
-        "Micro Catchments uploaded successfully.",
+        "Micro-Catchments uploaded successfully.",
       );
       this.fetch(this.lastQueryParams || []);
     } catch (error) {
       this.showMessage(
         "microCatchment.alert.error",
         "microCatchment.upload.error",
-        error?.message || "Micro Catchments upload failed.",
+        error?.message || "Micro-Catchments upload failed.",
       );
     } finally {
       event.target.value = "";
@@ -403,13 +403,6 @@ class MicroCatchmentSearcher extends Component {
   searcherActions = () => {
     const canImport = this.hasRight(RIGHT_MICRO_CATCHMENT_IMPORT);
     return [
-      {
-        authorized: this.hasRight(RIGHT_MICRO_CATCHMENT_ADD),
-        label: formatMessage(this.props.intl, "location", "microCatchments.searcherAddAction"),
-        icon: <AddIcon />,
-        onClick: this.props.onAdd,
-        variant: "contained",
-      },
       {
         authorized: this.hasRight(RIGHT_MICRO_CATCHMENT_EXPORT),
         label: formatMessage(this.props.intl, "location", "microCatchment.download.button"),
@@ -430,6 +423,13 @@ class MicroCatchmentSearcher extends Component {
         icon: <CloudUploadIcon />,
         onClick: this.onUploadClick,
         variant: "outlined",
+      },
+      {
+        authorized: this.hasRight(RIGHT_MICRO_CATCHMENT_ADD),
+        label: formatMessage(this.props.intl, "location", "microCatchments.searcherAddAction"),
+        icon: <AddIcon />,
+        onClick: this.props.onAdd,
+        variant: "contained",
       },
     ];
   };
