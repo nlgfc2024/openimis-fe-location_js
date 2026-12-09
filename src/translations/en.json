@@ -233,6 +233,7 @@
   "location.HotspotForm.villages": "Villages",
   "location.HotspotForm.tas": "Traditional Authorities",
   "location.HotspotForm.description": "Description",
+  "location.HotspotForm.description.hint": "Describe a well-known place or landmark that helps identify this hotspot.",
   "location.HotspotForm.save": "Save",
   "location.MicroCatchmentPicker.label": "Micro-Catchment",
   "location.MicroCatchmentPicker.placeholder": "Search a micro-catchment…",
