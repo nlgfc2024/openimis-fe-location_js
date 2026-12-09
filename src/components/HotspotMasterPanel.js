@@ -1,7 +1,8 @@
 import React from "react";
+import { injectIntl } from "react-intl";
 import { Grid, Button } from "@material-ui/core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
-import { ControlledField, FormPanel, FormattedMessage, TextInput, TextAreaInput } from "@openimis/fe-core";
+import { ControlledField, FormPanel, FormattedMessage, TextInput, TextAreaInput, formatMessage } from "@openimis/fe-core";
 import MicroCatchmentPicker from "../pickers/MicroCatchmentPicker";
 import HotspotVillagesPicker from "../pickers/HotspotVillagesPicker";
 
@@ -26,7 +27,7 @@ class HotspotMasterPanel extends FormPanel {
   };
 
   render() {
-    const { classes, edited, readOnly = false, canEdit, onFormSave, canSaveForm } = this.props;
+    const { classes, edited, intl, readOnly = false, canEdit, onFormSave, canSaveForm } = this.props;
     const microCatchment = edited?.microCatchment || null;
     return (
       <Grid container>
@@ -135,6 +136,7 @@ class HotspotMasterPanel extends FormPanel {
                   <TextAreaInput
                     module="location"
                     label="HotspotForm.description"
+                    placeholder={formatMessage(intl, "location", "HotspotForm.description.hint")}
                     value={edited.description}
                     rows="2"
                     readOnly={readOnly}
@@ -163,4 +165,4 @@ class HotspotMasterPanel extends FormPanel {
   }
 }
 
-export default withTheme(withStyles(styles)(HotspotMasterPanel));
+export default injectIntl(withTheme(withStyles(styles)(HotspotMasterPanel)));
