@@ -366,6 +366,7 @@
   "location.ZoneForm.villages": "Villages",
   "location.ZoneForm.tas": "Traditional Authorities",
   "location.ZoneForm.description": "Description",
+  "location.ZoneForm.description.placeholder": "Enter a zone description…",
   "location.ZoneForm.save": "Save",
   "location.ZoneVillagesPicker.label": "Villages",
   "location.CreateZone.mutationLabel": "Create Zone {code}",

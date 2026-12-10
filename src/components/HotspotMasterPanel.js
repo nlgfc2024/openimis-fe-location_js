@@ -110,7 +110,7 @@ class HotspotMasterPanel extends FormPanel {
 
         {/* Villages and Description */}
         <Grid item xs={12}>
-          <Grid container>
+          <Grid container alignItems="flex-start">
             <ControlledField
               module="location"
               id="Hotspot.villages"
