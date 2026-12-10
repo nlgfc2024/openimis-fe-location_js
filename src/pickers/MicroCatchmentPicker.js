@@ -58,6 +58,7 @@ const MicroCatchmentPicker = (props) => {
       error={error}
       withLabel={withLabel}
       withPlaceholder={withPlaceholder}
+      shrinkLabel={value != null}
       readOnly={readOnly}
       options={data?.microCatchments?.edges.map((edge) => edge.node) ?? []}
       isLoading={isLoading}
