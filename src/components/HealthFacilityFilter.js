@@ -6,7 +6,7 @@ import _debounce from "lodash/debounce";
 import { Grid, FormControlLabel, Checkbox } from "@material-ui/core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
 
-import { withModulesManager, formatMessage, TextInput, PublishedComponent } from "@openimis/fe-core";
+import { SearchFilterOptions, withModulesManager, formatMessage, TextInput, PublishedComponent } from "@openimis/fe-core";
 
 const styles = (theme) => ({
   dialogTitle: theme.dialog.title,
@@ -129,6 +129,18 @@ class HealthFacilityFilter extends Component {
             onChange={this._onChangeDistrict}
           />
         </Grid>
+        <SearchFilterOptions>
+          <FormControlLabel
+            control={
+              <Checkbox
+                color="primary"
+                checked={!!this._filterValue("showHistory")}
+                onChange={(event) => this._onChangeCheckbox("showHistory", event.target.checked)}
+              />
+            }
+            label={formatMessage(intl, "location", "HealthFacilityFilter.showHistory")}
+          />
+        </SearchFilterOptions>
         <Grid item xs={2} className={classes.item}>
           <PublishedComponent
             pubRef="location.HealthFacilityLegalFormPicker"
@@ -148,18 +160,6 @@ class HealthFacilityFilter extends Component {
             pubRef="medical.CareTypePicker"
             value={this._filterValue("careType")}
             onChange={(v, s) => this._onChange("careType", v, s)}
-          />
-        </Grid>
-        <Grid item xs={2} className={classes.item}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                color="primary"
-                checked={!!this._filterValue("showHistory")}
-                onChange={(event) => this._onChangeCheckbox("showHistory", event.target.checked)}
-              />
-            }
-            label={formatMessage(intl, "location", "HealthFacilityFilter.showHistory")}
           />
         </Grid>
         <Grid item xs={2} className={classes.item}>
