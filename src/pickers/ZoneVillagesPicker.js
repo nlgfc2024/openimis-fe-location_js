@@ -46,7 +46,7 @@ const ZoneVillagesPicker = (props) => {
     <Autocomplete
       multiple
       required={required}
-      placeholder={placeholder ?? formatMessage("ZoneVillagesPicker.placeholder")}
+      placeholder={placeholder ?? formatMessage("searchOrSelect")}
       label={formatMessage(label ?? "ZoneVillagesPicker.label")}
       error={error}
       withLabel={withLabel}

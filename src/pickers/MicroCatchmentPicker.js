@@ -53,7 +53,7 @@ const MicroCatchmentPicker = (props) => {
   return (
     <Autocomplete
       required={required}
-      placeholder={placeholder ?? formatMessage("MicroCatchmentPicker.placeholder")}
+      placeholder={placeholder ?? formatMessage("searchOrSelect")}
       label={formatMessage(label ?? "MicroCatchmentPicker.label")}
       error={error}
       withLabel={withLabel}

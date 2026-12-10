@@ -36,6 +36,8 @@ class DistrictPicker extends Component {
       reset,
       value,
       withLabel = true,
+      withPlaceholder = true,
+      placeholder,
       label,
       withNull = false,
       nullLabel = null,
@@ -61,6 +63,7 @@ class DistrictPicker extends Component {
         module="location"
         items={items}
         label={!!withLabel && (label || formatMessage(intl, "location", "DistrictPicker.label"))}
+        placeholder={withPlaceholder ? placeholder ?? formatMessage(intl, "location", "searchOrSelect") : null}
         lookup={locationLabel}
         getSuggestionValue={locationLabel}
         renderSuggestion={(a) => <span>{locationLabel(a)}</span>}

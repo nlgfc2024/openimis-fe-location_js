@@ -68,7 +68,7 @@ const FSPLocationPicker = ({
           required={required}
           label={withLabel ? label || formatMessage(`location.locationType.${locationLevel}`) : null}
           placeholder={
-            withPlaceholder ? placeholder || formatMessage(`location.locationType.${locationLevel}.placeholder`) : null
+            withPlaceholder ? placeholder || formatMessage("searchOrSelect") : null
           }
         />
       )}

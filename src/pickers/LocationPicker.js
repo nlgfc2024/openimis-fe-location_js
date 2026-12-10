@@ -29,7 +29,7 @@ const LocationPicker = (props) => {
     parentLocations,
     required,
     filterSelectedOptions = true,
-    withPlaceholder,
+    withPlaceholder = true,
     restrictedOptions,
     title = '',
   } = props;
@@ -145,7 +145,7 @@ const LocationPicker = (props) => {
           required={required}
           label={withLabel && (label || formatMessage(`Location${locationLevel}Picker.label`))}
           placeholder={
-            withPlaceholder ? placeholder || formatMessage(`Location${locationLevel}Picker.placehoder`) : null
+            withPlaceholder ? placeholder || formatMessage("searchOrSelect") : null
           }
           title={title}
         />

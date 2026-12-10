@@ -47,7 +47,7 @@ const HealthFacilityReferPicker = (props) => {
     <Autocomplete
       multiple={multiple}
       required={required}
-      placeholder={placeholder ?? formatMessage("HealthFacilityPicker.placeholder")}
+      placeholder={placeholder ?? formatMessage("searchOrSelect")}
       label={label ?? formatMessage("HealthFacilityPicker.label")}
       error={error}
       withLabel={withLabel}

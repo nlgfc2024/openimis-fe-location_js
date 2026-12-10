@@ -1,8 +1,8 @@
 import React from "react";
 import { injectIntl } from "react-intl";
-import { Grid, Button } from "@material-ui/core";
+import { Grid, Button, TextField } from "@material-ui/core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
-import { ControlledField, FormPanel, FormattedMessage, TextInput, TextAreaInput, formatMessage } from "@openimis/fe-core";
+import { ControlledField, FormPanel, FormattedMessage, TextInput, formatMessage } from "@openimis/fe-core";
 import MicroCatchmentPicker from "../pickers/MicroCatchmentPicker";
 import HotspotVillagesPicker from "../pickers/HotspotVillagesPicker";
 
@@ -133,14 +133,16 @@ class HotspotMasterPanel extends FormPanel {
               id="Hotspot.description"
               field={
                 <Grid item xs={6} className={classes.item}>
-                  <TextAreaInput
-                    module="location"
-                    label="HotspotForm.description"
+                  <TextField
+                    fullWidth
+                    multiline
+                    label={formatMessage(intl, "location", "HotspotForm.description")}
+                    InputLabelProps={{ shrink: true }}
                     placeholder={formatMessage(intl, "location", "HotspotForm.description.hint")}
-                    value={edited.description}
-                    rows="2"
-                    readOnly={readOnly}
-                    onChange={(v) => this.updateAttribute("description", v)}
+                    value={edited.description || ""}
+                    minRows={1}
+                    disabled={readOnly}
+                    onChange={(event) => this.updateAttribute("description", event.target.value)}
                   />
                 </Grid>
               }
