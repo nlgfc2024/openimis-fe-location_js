@@ -151,7 +151,7 @@ class HotspotMasterPanel extends FormPanel {
         </Grid>
 
         {!readOnly && canEdit && (
-          <Grid item xs={12} className={classes.item}>
+          <Grid container item xs={12} justifyContent="flex-end" className={classes.item}>
             <Button
               color="primary"
               variant="contained"
