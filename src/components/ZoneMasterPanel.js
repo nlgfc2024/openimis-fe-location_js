@@ -1,7 +1,8 @@
 import React from "react";
 import { Grid, Button } from "@material-ui/core";
 import { withTheme, withStyles } from "@material-ui/core/styles";
-import { ControlledField, FormPanel, FormattedMessage, TextInput, TextAreaInput } from "@openimis/fe-core";
+import { ControlledField, FormPanel, FormattedMessage, TextInput, TextAreaInput, formatMessage } from "@openimis/fe-core";
+import { injectIntl } from "react-intl";
 import ClusterPicker from "../pickers/ClusterPicker";
 import MwDistrictPicker from "../pickers/MwDistrictPicker";
 import ZoneVillagesPicker from "../pickers/ZoneVillagesPicker";
@@ -28,7 +29,7 @@ class ZoneMasterPanel extends FormPanel {
   };
 
   render() {
-    const { classes, edited, readOnly = false, canEdit, onFormSave, canSaveForm } = this.props;
+    const { classes, edited, intl, readOnly = false, canEdit, onFormSave, canSaveForm } = this.props;
     const cluster = edited?.cluster || null;
     const district = edited?.district || cluster?.traditionalAuthority?.parent || null;
     return (
@@ -115,7 +116,7 @@ class ZoneMasterPanel extends FormPanel {
 
         {/* Villages and Description */}
         <Grid item xs={12}>
-          <Grid container>
+          <Grid container alignItems="flex-start">
             <ControlledField
               module="location"
               id="Zone.villages"
@@ -141,6 +142,8 @@ class ZoneMasterPanel extends FormPanel {
                   <TextAreaInput
                     module="location"
                     label="ZoneForm.description"
+                    placeholder={formatMessage(intl, "location", "ZoneForm.description.placeholder")}
+                    shrinkLabel
                     value={edited.description}
                     rows="2"
                     readOnly={readOnly}
@@ -169,4 +172,4 @@ class ZoneMasterPanel extends FormPanel {
   }
 }
 
-export default withTheme(withStyles(styles)(ZoneMasterPanel));
+export default injectIntl(withTheme(withStyles(styles)(ZoneMasterPanel)));
