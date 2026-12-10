@@ -46,7 +46,7 @@ const HotspotVillagesPicker = (props) => {
     <Autocomplete
       multiple
       required={required}
-      placeholder={placeholder ?? formatMessage("searchOrSelect")}
+      placeholder={placeholder}
       label={formatMessage(label ?? "HotspotVillagesPicker.label")}
       error={error}
       withLabel={withLabel}

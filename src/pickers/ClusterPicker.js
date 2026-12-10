@@ -18,7 +18,7 @@ export default function ClusterPicker({
     { skip: requireDistrict && !districtUuid },
   );
   return <Autocomplete required={required} readOnly={readOnly || (requireDistrict && !districtUuid)} withLabel={withLabel}
-    withPlaceholder={withPlaceholder} placeholder={placeholder ?? formatMessage("searchOrSelect")}
+    withPlaceholder={withPlaceholder} placeholder={placeholder}
     label={formatMessage(label || "ZoneForm.cluster")} error={error} isLoading={isLoading}
     options={(data?.clusters?.edges?.map((edge) => edge.node) || []).filter((cluster) =>
       districtUuid ? cluster.traditionalAuthority?.parent?.uuid === districtUuid : !requireDistrict)} value={value}

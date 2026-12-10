@@ -32,6 +32,7 @@ const FSPLocationPicker = ({
   const dispatch = useDispatch();
   const [open, setOpen] = useState(false);
   const { formatMessage } = useTranslations("location", modulesManager);
+  const { formatMessage: formatCoreMessage } = useTranslations("core.Autocomplete", modulesManager);
   const options = useSelector((store) => store.loc[`allL${locationLevel}s`]) || [];
   const isLoading = useSelector((store) => store.loc[`fetchingAllL${locationLevel}s`]);
 
@@ -68,7 +69,7 @@ const FSPLocationPicker = ({
           required={required}
           label={withLabel ? label || formatMessage(`location.locationType.${locationLevel}`) : null}
           placeholder={
-            withPlaceholder ? placeholder || formatMessage("searchOrSelect") : null
+            withPlaceholder ? placeholder || formatCoreMessage("placeholder") : null
           }
         />
       )}

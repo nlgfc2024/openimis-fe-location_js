@@ -70,7 +70,7 @@ class RegionPicker extends Component {
         preValues={preValues}
         label={!!withLabel && (label || formatMessage(intl, "location", "RegionPicker.label"))}
         placeholder={
-          !!withPlaceholder ? placeholder || formatMessage(intl, "location", "searchOrSelect") : null
+          !!withPlaceholder ? placeholder || formatMessage(intl, "core", "Autocomplete.placeholder") : null
         }
         lookup={locationLabel}
         renderSuggestion={(a) => <span>{locationLabel(a)}</span>}
