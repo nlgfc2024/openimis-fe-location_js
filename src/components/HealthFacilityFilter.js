@@ -129,18 +129,6 @@ class HealthFacilityFilter extends Component {
             onChange={this._onChangeDistrict}
           />
         </Grid>
-        <SearchFilterOptions>
-          <FormControlLabel
-            control={
-              <Checkbox
-                color="primary"
-                checked={!!this._filterValue("showHistory")}
-                onChange={(event) => this._onChangeCheckbox("showHistory", event.target.checked)}
-              />
-            }
-            label={formatMessage(intl, "location", "HealthFacilityFilter.showHistory")}
-          />
-        </SearchFilterOptions>
         <Grid item xs={2} className={classes.item}>
           <PublishedComponent
             pubRef="location.HealthFacilityLegalFormPicker"
@@ -257,6 +245,18 @@ class HealthFacilityFilter extends Component {
             withNull={true}
           />
         </Grid>}
+        <SearchFilterOptions>
+          <FormControlLabel
+            control={
+              <Checkbox
+                color="primary"
+                checked={!!this._filterValue("showHistory")}
+                onChange={(event) => this._onChangeCheckbox("showHistory", event.target.checked)}
+              />
+            }
+            label={formatMessage(intl, "location", "HealthFacilityFilter.showHistory")}
+          />
+        </SearchFilterOptions>
       </Grid>
     );
   }
