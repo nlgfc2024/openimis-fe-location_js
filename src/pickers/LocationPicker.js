@@ -29,13 +29,14 @@ const LocationPicker = (props) => {
     parentLocations,
     required,
     filterSelectedOptions = true,
-    withPlaceholder,
+    withPlaceholder = true,
     restrictedOptions,
     title = '',
   } = props;
   const [open, setOpen] = useState(false);
   const [resetKey, setResetKey] = useState();
   const { formatMessage } = useTranslations("location", modulesManager);
+  const { formatMessage: formatCoreMessage } = useTranslations("core.Autocomplete", modulesManager);
   const [searchString, setSearchString] = useState("");
   const onInputChange = useDebounceCb(setSearchString, modulesManager.getConf("fe-location", "debounceTime", 400));
 
@@ -145,7 +146,7 @@ const LocationPicker = (props) => {
           required={required}
           label={withLabel && (label || formatMessage(`Location${locationLevel}Picker.label`))}
           placeholder={
-            withPlaceholder ? placeholder || formatMessage(`Location${locationLevel}Picker.placehoder`) : null
+            withPlaceholder ? placeholder || formatCoreMessage("placeholder") : null
           }
           title={title}
         />

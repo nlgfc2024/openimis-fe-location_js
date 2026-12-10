@@ -136,11 +136,12 @@ class HotspotMasterPanel extends FormPanel {
                   <TextAreaInput
                     module="location"
                     label="HotspotForm.description"
+                    shrinkLabel
                     placeholder={formatMessage(intl, "location", "HotspotForm.description.hint")}
-                    value={edited.description}
-                    rows="2"
+                    value={edited.description || ""}
+                    minRows={1}
                     readOnly={readOnly}
-                    onChange={(v) => this.updateAttribute("description", v)}
+                    onChange={(value) => this.updateAttribute("description", value)}
                   />
                 </Grid>
               }
@@ -149,7 +150,7 @@ class HotspotMasterPanel extends FormPanel {
         </Grid>
 
         {!readOnly && canEdit && (
-          <Grid item xs={12} className={classes.item}>
+          <Grid container item xs={12} justifyContent="flex-end" className={classes.item}>
             <Button
               color="primary"
               variant="contained"

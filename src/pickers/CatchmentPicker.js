@@ -50,7 +50,7 @@ const CatchmentPicker = (props) => {
     <Autocomplete
       multiple={multiple}
       required={required}
-      placeholder={placeholder ?? formatMessage("CatchmentPicker.placeholder")}
+      placeholder={placeholder}
       label={label ?? formatMessage("CatchmentPicker.label")}
       error={error}
       withLabel={withLabel}

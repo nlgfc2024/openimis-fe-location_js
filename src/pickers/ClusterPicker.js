@@ -3,7 +3,10 @@ import { useModulesManager, useTranslations, Autocomplete, useGraphqlQuery } fro
 
 const clusterLabel = (cluster) => (cluster ? [cluster.code, cluster.name].filter(Boolean).join(" - ") : "");
 
-export default function ClusterPicker({ onChange, value, label, readOnly, required, districtUuid, requireDistrict = false, withLabel = true }) {
+export default function ClusterPicker({
+  onChange, value, label, readOnly, required, districtUuid,
+  requireDistrict = false, withLabel = true, withPlaceholder = true, placeholder,
+}) {
   const modulesManager = useModulesManager();
   const { formatMessage } = useTranslations("location", modulesManager);
   const [search, setSearch] = useState("");
@@ -15,6 +18,7 @@ export default function ClusterPicker({ onChange, value, label, readOnly, requir
     { skip: requireDistrict && !districtUuid },
   );
   return <Autocomplete required={required} readOnly={readOnly || (requireDistrict && !districtUuid)} withLabel={withLabel}
+    withPlaceholder={withPlaceholder} placeholder={placeholder}
     label={formatMessage(label || "ZoneForm.cluster")} error={error} isLoading={isLoading}
     options={(data?.clusters?.edges?.map((edge) => edge.node) || []).filter((cluster) =>
       districtUuid ? cluster.traditionalAuthority?.parent?.uuid === districtUuid : !requireDistrict)} value={value}
